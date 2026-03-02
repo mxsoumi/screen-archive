@@ -1,0 +1,13 @@
+<h2>All Reviews</h2>
+<ul style="list-style: none; padding: 0;">
+  {{#each reviews}}
+  <li style="background: #f8f8f8; margin-bottom: 15px; padding: 12px 16px; border: 1px solid #ccc; border-radius: 6px;">
+    <div style="margin-bottom: 4px; font-weight: bold;">
+      <strong>{{this.username}}</strong> reviewed <em>{{this.title}}</em>:<br />
+    </div>
+    <div style="margin-top: 6px; margin-left: 10px; font-size: 1em; line-height: 1.5;">
+      {{this.review}}
+    </div>
+  </li>
+  {{/each}}
+</ul>

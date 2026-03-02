@@ -1,0 +1,25 @@
+<h2>Admin Dashboard</h2>
+
+<h3>Users</h3>
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Username</th>
+    <th># of Movies</th>
+    <th>Action</th>
+  </tr>
+  {{#each users}}
+  <tr>
+    <td>{{this.username}}</td>
+    <td>{{this.movie_count}}</td>
+    <td>
+      {{#unless (eq this.id ../adminId)}}
+      <form method="POST" action="/admin/delete-user/{{this.id}}">
+        <button type="submit" onclick="return confirm('Delete user {{this.username}}?')">Delete</button>
+      </form>
+      {{else}}<em>(You)</em>{{/unless}}
+    </td>
+  </tr>
+  {{/each}}
+</table>
+
+<a href="/">Back to Home</a>
